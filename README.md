@@ -1,5 +1,3 @@
-# 💪 GoalForge – Personal Fitness Tracker
-
 ## 📌 Project Overview
 GoalForge is a web-based fitness goal tracking application that allows users to set personal fitness targets, monitor progress, and stay motivated with milestone feedback and a real-time countdown timer.
 
