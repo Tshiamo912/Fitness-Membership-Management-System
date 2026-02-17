@@ -1,0 +1,349 @@
+#bodyid{
+    background-image: url(Pictures-Used/pair-gloves-boxing-sport.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+@font-face{
+    font-family: "CustomFont";
+    src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+}
+
+.header{
+
+    position: fixed;
+    top: 0px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    padding: 30px;
+    margin: auto;
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+.nav-bar{
+    height: 50px;
+    padding: 30px;
+    position: relative;
+    font-family: "CustomFont";
+}
+.nav-items {
+    display:contents;
+    position: relative;
+    padding: 5px;
+    bottom: 0px;
+    left: 10px;
+    font-family: "CustomFont";
+   background-color:rgb(17, 17, 17);
+   font-family: "CustomFont";
+}
+.nav-items a:hover{
+    transition: 0.5s;
+    color: #db854f;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+.nav-items a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-40%);
+    background: #db854f ;
+    transition: width 0.25s;
+  }
+.nav-items a:hover::after {
+    width: 60%;
+}
+
+
+.greatness{
+    color:#db854f; ;
+}
+
+.title{
+    padding-top: 10px;
+    font-size: 28pt;
+    font-family: "CustomFont";
+    src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+    color: white;
+}
+
+ol li{
+    height: 30px;
+    list-style: none;
+    display: inline-flex;
+    padding:15px;
+    padding-top: 28px;
+   
+}
+
+.nav-items ol li{
+    font-family: "CustomFont";
+    padding: 2px;
+    width: 80px;
+}
+li a{
+    text-decoration: none;
+    color: white;
+    position: relative;
+    bottom: 65px;
+    left: 700px;
+    font-size: 16pt;
+    font-weight: 30;
+
+}
+
+h2{
+    color: white;
+    font-family: "CustomFont";
+    font-size: 34px;
+    text-align: center;
+    padding-top: 50px;
+    position: relative;
+    top: 80px;
+}
+
+h2 span{
+    color: #db854f;
+    font-family: "CustomFont";
+    font-size: 34px;
+    text-align: center;
+    
+    
+}
+
+#goalForm{
+    margin: auto;
+    position: relative;
+    top: 80px;
+    left: -300px;
+    width: 640px;
+    height: 500px;
+    background-color: rgba(0, 0, 0, 0.308) ;
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+    z-index: 2;
+}
+
+#goalDisplay{
+    margin: auto;
+    position: relative;
+    top: 80px;
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+}
+
+.buttondiv{
+    position: relative;
+    left: 220px;
+    top: 10px;
+    
+}
+
+#goalDisplay span{
+    color: #fff;
+    font-family: "CustomFont";
+    font-size: 20px;
+    padding: 10px;
+}
+
+fieldset{
+    border: 2px solid #365a82;
+    border-radius: 10px;
+    height: 480px;
+    
+}
+
+legend{
+    font-size: 24px;
+    font-family: "CustomFont";
+    color: #fff;
+    
+}
+
+select{
+   
+    height: 30px;
+    border-radius: 5px;
+    font-family: "CustomFont";
+    font-size: 14px;
+    margin-bottom: 10px;
+    margin-right: 15px;
+}
+#targetDate{
+   position: relative;
+    left: -10px;
+    
+}
+
+select ::placeholder
+{
+    color: #fff;
+    font-family: "CustomFont";
+    font-size: 14px;
+}
+
+input{
+    height: 30px;
+    border-radius: 5px;
+    font-family: "CustomFont";
+    font-size: 16px;
+}
+button{
+    font-family: "CustomFont";
+    border-radius: 5px;
+    height: 30px;
+    width: 120px;
+    background-color: #e07a3b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-top: 10px;
+    src: url(Fonts/Roboto_Condensed/static/RobotoCondensed-Light.ttf);
+    transition: background-color 0.3s ease;
+    box-shadow: 0 0 18px #f16a1c;
+    animation: glowing 1.2s infinite alternate;
+}
+
+button:hover{
+    cursor: pointer;
+    font-size: 20px;
+    height: 30px;
+    width: 130px;
+    background-color: #e07a3b;
+    transition: box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out;
+
+    box-shadow: 0 0 10px rgba(213, 135, 19, 0.7),
+                0 0 20px rgba(201, 126, 20, 0.5);
+    transform: scale(1.05);
+}
+
+
+label{
+    font-size: 20px;
+    font-family: "CustomFont";
+    color: white;
+    padding: 10px;
+}
+
+.goal-container {
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    /* background-color: rgba(0, 0, 0, 0); */
+    background-image: url(Pictures-Used/pattern-1.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    backdrop-filter: blur(3px);
+    z-index: 2;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.goal-container input {
+    position: relative;
+    left: -20px;
+    
+}
+#goalText {
+    color: white;
+}
+
+h3{
+    color: #db854f;
+    font-family: "CustomFont";
+    margin: auto;
+    
+    
+  
+}
+.progress-bar-container {
+    width: 100%;
+    background-color:white;
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+.progress-bar {
+    height: 20px;
+    width: 0%;
+    /* background-color: #4CAF50; */
+    background-image: linear-gradient(to right, #db854f, rgb(255, 217, 0));
+    box-shadow: 3px #db854f;
+    text-align: center;
+    color: white;
+    line-height: 20px;
+    border-radius: 5px;
+}
+.message {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #db854f;
+}
+
+
+
+
+
+/* Countdown Timer Styles */
+#countdownTimer {
+    float: right;
+    margin-top: 10px;
+    text-align: center;
+    color: white;
+    font-family: "CustomFont";
+    position: relative;
+    top: -450px;
+    right: 80px;
+    width: 400px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.308);
+    border-radius: 5px;
+    backdrop-filter: blur(3px);
+    z-index: 2;
+    padding: 10px;
+}
+
+#timerDisplay {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#timerDisplay span {
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    margin: 0 5px;
+}
+
+#goalsListSection {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.308);
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+    color: white;
+    font-family: "CustomFont";
+}
+
+#goalsList {
+    list-style-type: none;
+    padding: 0;
+}
+
+#goalsList li {
+    padding: 10px;
+    margin: 5px 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}

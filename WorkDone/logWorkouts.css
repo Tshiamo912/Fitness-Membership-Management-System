@@ -1,0 +1,341 @@
+@font-face {
+    font-family: "CustomFont";
+    src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+}
+
+
+.header{
+
+    position: fixed;
+    top: 0px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    padding: 30px;
+    margin: auto;
+    backdrop-filter: blur(3px);
+    z-index: 2;
+}
+
+.nav-bar{
+    height: 50px;
+    padding: 30px;
+    position: relative;
+    font-family: "CustomFont";
+}
+.nav-items {
+    display:contents;
+    position: relative;
+    padding: 5px;
+    bottom: 0px;
+    left: 10px;
+    font-family: "CustomFont";
+   background-color:rgb(17, 17, 17);
+   font-family: "CustomFont";
+}
+.nav-items a:hover{
+    transition: 0.5s;
+    color: #db854f;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+.nav-items a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-40%);
+    background: #db854f ;
+    transition: width 0.25s;
+  }
+.nav-items a:hover::after {
+    width: 60%;
+}
+
+
+.greatness{
+    color:#db854f; ;
+}
+
+.title{
+    padding-top: 10px;
+    font-size: 28pt;
+    font-family: "CustomFont";
+    src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+    color: white;
+}
+
+#bodyid{
+    width: calc(100% - 80px);
+    height: 100%;
+    background-image: url(Pictures-Used/6-Packs-Fitness-Wallpaper-HD.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    font-family: "CustomFont";
+
+}
+
+ol li{
+    height: 30px;
+    list-style: none;
+    display: inline-flex;
+    padding:15px;
+    padding-top: 28px;
+   
+}
+
+.nav-items ol li{
+    font-family: "CustomFont";
+    padding: 2px;
+    width: 80px;
+}
+li a{
+    text-decoration: none;
+    color: white;
+    position: relative;
+    bottom: 65px;
+    left: 700px;
+    font-size: 16pt;
+    font-weight: 30;
+
+}
+
+section{
+    color: #ffffff;
+    font-family: "CustomFont";
+    font-size: 20px;
+    float: right;
+    margin-right: 3em;
+
+    border-radius: 5px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    padding: 30px;
+    backdrop-filter: blur(2px);
+    
+    width: 400px;
+    height: 300px;   
+    
+
+    z-index: 1;
+    top: -350px;
+    position: relative;
+    right: 0px;
+   
+}
+
+
+#workoutForm{
+    margin-left: 3em;
+    border-radius: 5px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    padding: 10px;
+    backdrop-filter: blur(2px);
+    z-index: 1;
+
+    
+    width: 600px;
+    height: 400px;   
+    padding: 20px;
+    
+    align-items: center;
+    margin-top: 100px;
+    
+    position: relative;
+    top: 70px;
+
+    
+}
+
+.form-fieldset{
+    font-family: "CustomFont";
+    border-radius: 5px;
+    border: 2px solid #365a82;
+    width: 88% ;
+    height: 100%; 
+    color: #ffffff;
+    padding: 10px; 
+    background-image: url(Pictures-Used/pattern-1.jpg);
+    position: relative;
+    z-index: 1;
+}
+
+form legend{
+
+    color: #db854f;
+    text-shadow: 2px 2px 5px #000000;
+    font-size: 25px;
+    font-weight: bold;
+    font-family: "CustomFont";
+    position: relative;
+    z-index: 1;
+    
+}
+
+.form-button{
+    display: inline-block;
+    border-radius: 5px;
+    width: 100px;
+    height: 40px;
+    margin-top: 5px;
+    background-color: #db854f;
+    color: #ffffff;
+    border: 2px solid #db854f;
+    margin-left: 3em;
+    
+}
+
+.form-button:hover{
+    cursor: pointer;
+    font-size: 14px;
+    height: 40px;
+    
+    background-color: #db854f;
+    transition: box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out;
+
+    box-shadow: 0 0 10px rgba(213, 135, 19, 0.7),
+                0 0 20px rgba(201, 126, 20, 0.5);
+    transform: scale(1.05);
+}
+label{
+    
+    display: inline-block;
+    width: 100px;
+    text-align: right;
+    padding-right: 2em ;
+}
+
+input{
+    
+    width: calc(100% - 20px);
+    height: 30px;
+    margin: 10px 0;
+    border: 2px solid #db854f;
+    border-radius: 5px;
+    background-color: #393B47;
+    /* color: #ffffff; */
+}
+
+.form-inputs{
+    color: #ffffff;
+}
+
+select {
+    border-radius: 5px;
+    width: calc(100% - 20px);
+    height: 30px;
+    margin: 10px 0;
+    border: 2px solid #db854f;
+    background-color: #393B47;
+    color: #ffffff;
+}
+
+input::placeholder
+{
+    color: #ffffff;
+}
+
+.clear-btn{
+    display: inline-block;
+    border-radius: 5px;
+    width: 100px;
+    height: 40px;
+    background-color: #db854f;
+    color: #ffffff;
+    border: 2px solid #db854f;
+    margin-left: 3em;
+
+    position: relative;
+    bottom: 15px;
+    
+}
+
+.clear-btn:hover{
+    cursor: pointer;
+    font-size: 14px;
+    height: 40px;
+    
+    background-color: #db854f;
+    transition: box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out;
+
+    box-shadow: 0 0 10px rgba(213, 135, 19, 0.7),
+                0 0 20px rgba(201, 126, 20, 0.5);
+    transform: scale(1.05);
+}
+
+.reminder-btn {
+    /* display: inline-block; */
+    background-color: #db854f;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+    position: relative;
+    top: 120px;
+    left: 4em;
+    font-family: "CustomFont";
+}
+.message-container {
+    width: 300px;
+    position: relative;
+    top: 65px;
+    left: 200px;
+    font-size: 20px;
+    color: #fff;
+    font-family: "CustomFont";
+}
+
+
+.reminder-btn:hover {
+    background-color: #e07a3b;
+    transition: box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out;
+
+    box-shadow: 0 0 10px rgba(213, 135, 19, 0.7),
+                0 0 20px rgba(201, 126, 20, 0.5);
+    transform: scale(1.05);
+}
+
+.message-container {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #fff;
+    font-family: "CustomFont";
+}
+
+.workout-header
+{
+    width: 400px;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    font-family: "CustomFont";
+    position: relative;
+    top: 130px;
+    left: 55px;
+}
+
+.workout-header h2{
+    color: #db854f;
+    font-size: 30px;
+    font-weight: bold;
+    font-family: "CustomFont";
+   
+}
+
+

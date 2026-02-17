@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Workout</title>
+    <link rel="stylesheet" href="logWorkouts.css">
+</head>
+<body id="bodyid">
+    <header class="header">
+        <nav class="nav-bar">
+            <div class="title" ><span class="greatness">Personal</span>Fitness Tracker</div>
+            <ol class="nav-items">
+                 <li><a href="index.html">Home</a></li>
+                 <li><a href="logWorkouts.html">Log Workouts</a></li>
+                 <li><a href="fitnessGoals.html">Fitness Goals</a></li>
+                 <li><a href="workoutStats.html">Workout Stats</a></li>
+                 
+                 
+            </ol>
+            
+        </nav>
+     </header>   
+
+    <main>
+        <div class="workout-header">
+            <h2>Log Your Workout:</h2>
+            <p>Track your progress by filling in our form below:</p>
+        </div>
+        
+
+        <button id="workoutReminder" class="reminder-btn">💡Click me!!!</button>
+            <div id="motivationalMessage" class="message-container"></div>
+
+     <form  method ="get" id="workoutForm">
+        <ol>
+            <fieldset class="form-fieldset">
+                <legend>Specify Your Workout:</legend>
+                <li>
+                    <label for="type">Workout Type:</label>
+                    <select id="type" aria-required="true" required>
+                     <option value="Select">Select</option>
+                     <option value="Walking">Walking</option>
+                     <option value="Running">Running</option>
+                     <option value="Cycling">Cycling</option>
+                     <option value="Strength Training">Strength Training</option>
+                     <option value="Swimming">Swimming</option>
+                   </select>
+                   </li>
+       
+                   <li>
+                     <label for="duration">Duration (minutes):</label>
+                     <input class="form-inputs" type="number" id="duration" placeholder="Duration:" required>
+                   </li>
+                     <br>
+                   <li>
+                    <label for="calories">Calories Burned:</label>
+                    <input class="form-inputs" type="number" id="calories" placeholder="Calories Burned" required>
+                     <br>
+                   </li>
+                     <br>
+                   <li>
+                    <label for="date">Date:</label>
+                    <input class="form-inputs" type="date" id="date" required>
+                   <li>
+                    <br>
+                    <br>
+                    <button class="form-button" type="submit">Log Workout!</button>
+            </fieldset>
+            
+        </ol>
+     </form>
+
+     <section class="workout-history">
+        <h3>Workout Log History:</h3>
+        <ul id="workoutList"></ul>
+        <br>
+        <button id="clearHistory" class="clear-btn">Clear History</button>
+       </section>
+       
+    </main>
+
+    <script>document.addEventListener("DOMContentLoaded", () => {
+        const workoutReminder = document.getElementById("workoutReminder");
+        const motivationalMessage = document.getElementById("motivationalMessage");
+    
+        const quotes = [
+            "The only bad workout is the one you didn't do! 💪",
+            "Push yourself because no one else is going to do it for you.💪 ",
+            "Strive for progress, not perfection. 🎯",
+            "Your body can stand almost anything. It's your mind you have to convince. 🧠",
+            "Sweat is fat crying. 😅",
+            "Don't stop until you're proud. 🏆",
+        ];
+    
+        workoutReminder.addEventListener("click", () => {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            motivationalMessage.textContent = randomQuote;
+        });
+    });
+    </script>
+       
+    
+
+ <script>   
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("workoutForm");
+        const workoutList = document.getElementById("workoutList");
+        const clearHistory = document.getElementById("clearHistory");
+
+        // Load stored workouts and favorites into arrays
+        let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+        // Render workouts on page load
+        renderWorkouts();
+
+        // Add a workout to the array
+        form.addEventListener("submit", (e) => {
+        e.preventDefault(); // Prevent form submission
+
+        // Capture input values
+        const type = document.getElementById("type").value;
+        const duration = document.getElementById("duration").value;
+        const calories = document.getElementById("calories").value;
+        const date = document.getElementById("date").value;
+
+        // Create a workout object
+        const workout = { type, duration, calories, date };
+        workouts.push(workout); // Add workout to array
+        localStorage.setItem("workouts", JSON.stringify(workouts));
+
+        // Re-render workouts
+        renderWorkouts();
+        form.reset(); // Reset the form
+    });
+
+    // Clear workout history
+    clearHistory.addEventListener("click", () => {
+        if (confirm("Are you sure you want to clear the workout history?")) {
+            workouts = [];
+            favorites = []; // Clear favorites as well
+            localStorage.removeItem("workouts");
+            localStorage.removeItem("favorites");
+            renderWorkouts();
+        }
+    });
+
+
+    // Render workouts
+    function renderWorkouts() {
+        workoutList.innerHTML = ""; // Clear the list before re-rendering
+
+        workouts.forEach((workout) => {
+            const li = document.createElement("li");
+            li.textContent = `${workout.date} - ${workout.type}, ${workout.duration} min, ${workout.calories} kcal`;
+            workoutList.appendChild(li);
+        });
+    }
+
+    // Render workouts with favorite icons
+    function renderWorkouts() {
+        workoutList.innerHTML = ""; // Clear the list before re-rendering
+
+        workouts.forEach((workout, index) => {
+            const li = document.createElement("li");
+            li.textContent = `${workout.date} - ${workout.type}, ${workout.duration} min, ${workout.calories} kcal`;
+
+            // Add favorite icon
+            const favoriteIcon = document.createElement("span");
+            favoriteIcon.textContent = favorites.includes(index) ? "❤️" : "🤍"; 
+            favoriteIcon.style.cursor = "pointer";
+            favoriteIcon.style.marginLeft = "10px";
+
+            // Toggle favorite status on click
+            favoriteIcon.addEventListener("click", () => toggleFavorite(index));
+            li.appendChild(favoriteIcon);
+            workoutList.appendChild(li);
+        });
+    }
+
+    // Toggle favorite status
+    function toggleFavorite(index) {
+        if (favorites.includes(index)) {
+            favorites = favorites.filter((favIndex) => favIndex !== index); // Remove from favorites
+        } else {
+            favorites.push(index); // Add to favorites
+        }
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        renderWorkouts(); // Re-render to update the favorite icon
+        }
+        });
+    
+ </script>
+
+         
+</body>
+</html>

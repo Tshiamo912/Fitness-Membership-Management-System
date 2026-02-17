@@ -1,0 +1,227 @@
+*{
+    scroll-behavior: smooth;
+    font-family: "CustomFont";
+}
+
+
+body{
+    background-color: #000000;
+}
+
+.background{
+    background-image: url(Pictures-Used/GYM-Fitness-Wallpaper-HD.jpg);
+    box-shadow: 0 0 30px #000000;
+    background-position: center; /* Center the background image */
+    background-size: cover; /* Ensure the background image covers the entire element */
+    background-repeat: no-repeat; /* Prevent the background image from repeating */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+    height: 120vh; /* Set the height to 120% of the viewport height */
+    
+}
+.header{
+
+  position: fixed;
+  top: 0px;
+  left: 0;
+  right: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+  background-color: rgba(0, 0, 0, 0.308);
+  padding: 30px;
+  margin: auto;
+  backdrop-filter: blur(3px);
+  z-index: 1;
+}
+.greatness{
+    color:#db854f; ;
+}
+.elevate{
+    font-size:70pt;
+    color:#ff8c45;
+    position: relative;
+
+    font-weight: bold;
+  
+
+}
+.background h1{
+    color: white;
+    font-size: 70pt;
+    position: relative;
+    bottom: 70px;
+    font-weight: bold;
+    font-family: "CustomFont";
+ 
+}
+
+.slogan2 {
+    color: white;
+    font-size: 16pt;
+    position: relative;
+    top: -150px;
+    font-weight: 800;
+    
+    border-color: black;
+    font-family: "CustomFont";
+    
+}
+@font-face {
+    font-family: "CustomFont";
+    src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+}
+.nav-bar{
+    height: 50px;
+    padding: 30px;
+    position: relative;
+    font-family: "CustomFont";
+}
+.title{
+    padding-top: 10px;
+    font-size: 28pt;
+    font-family: "CustomFont";
+    src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+    color: white;
+}
+.nav-items {
+    display:contents;
+    position: relative;
+    bottom: 0px;
+    left: 10px;
+    font-family: "CustomFont";
+   background-color:rgb(17, 17, 17);
+   font-family: "CustomFont";
+}
+.nav-items a:hover{
+    transition: 0.5s;
+    color: #db854f;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+.nav-items a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-40%);
+    background: #db854f ;
+    transition: width 0.25s;
+  }
+  .nav-items a:hover::after {
+    width: 60%;
+  }
+ol li{
+    height: 30px;
+    list-style: none;
+    display: inline-flex;
+    padding:15px;
+    padding-top: 28px;
+   
+}
+
+li a{
+    text-decoration: none;
+    color: white;
+    position: relative;
+    bottom: 65px;
+    left: 700px;
+    font-size: 16pt;
+    font-weight: 30;
+
+}
+.btn
+{
+    display: inline-block;
+    background-color: #db854f;
+    color: white;
+    height: 30px;
+    padding: 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 20pt;
+    position: relative;
+    bottom: -65px;
+    transition: background-color 0.3s ease;
+    src: url(Fonts/Roboto_Condensed/static/RobotoCondensed-Light.ttf);
+    box-shadow: 0 0 18px #f16a1c;
+    animation: glowing 1.2s infinite alternate;
+}
+.btn:hover{
+    cursor: pointer;
+    font-size: 22pt;
+    height: 35px;
+    
+    background-color: #db854f;
+    transition: box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out;
+
+    box-shadow: 0 0 10px rgba(213, 135, 19, 0.7),
+                0 0 20px rgba(201, 126, 20, 0.5);
+    transform: scale(1.05);
+}
+
+
+
+footer
+{
+    
+    background-image: linear-gradient( rgb(10, 10, 10) 50%, #314D5B);
+    color: white;
+    padding: 10px;
+    position: relative;
+    font-family: "CustomFont";
+    color: white;
+    position: relative;
+    top: 0px;
+    left: 0;
+    right: 0;
+    width: calc(100% - 5px);
+    height: 75px;
+    display:flex;
+    text-align: center;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    padding: 10px;
+    
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+.social-links
+{
+    list-style: none;
+    display: inline-block;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    font-family: "CustomFont";
+    position: relative;
+    
+}
+
+.social-links a:hover{
+    transition: 0.5s;
+    color: #db854f;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+.social-links a
+{
+    margin-right: 10px;
+    text-decoration: none;
+    color: white;
+    font-family: "CustomFont";
+}
+

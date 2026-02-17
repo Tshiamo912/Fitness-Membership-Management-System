@@ -1,0 +1,212 @@
+.header{
+
+    position: fixed;
+    top: 0px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    padding: 30px;
+    margin: auto;
+    backdrop-filter: blur(3px);
+    z-index: 1;
+  }
+  .greatness{
+      color:#db854f; ;
+  }
+  .elevate{
+      font-size:70pt;
+      color:#ff8c45;
+      position: relative;
+  
+      font-weight: bold;
+    
+  
+  }
+  .background h1{
+      color: white;
+      font-size: 70pt;
+      position: relative;
+      bottom: 70px;
+      font-weight: bold;
+      font-family: "CustomFont";
+   
+  }
+  
+  .slogan2 {
+      color: white;
+      font-size: 16pt;
+      position: relative;
+      top: -150px;
+      font-weight: 800;
+      
+      border-color: black;
+      font-family: "CustomFont";
+      
+  }
+  @font-face {
+      font-family: "CustomFont";
+      src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+  }
+  .nav-bar{
+      height: 50px;
+      padding: 30px;
+      position: relative;
+      font-family: "CustomFont";
+  }
+  .title{
+      padding-top: 10px;
+      font-size: 28pt;
+      font-family: "CustomFont";
+      src: url(Fonts/Neue-Kabel/Neue-Kabel/NeueKabel.otf);
+      color: white;
+  }
+  .nav-items {
+      display:contents;
+      position: relative;
+      bottom: 0px;
+      left: 10px;
+      font-family: "CustomFont";
+     background-color:rgb(17, 17, 17);
+     font-family: "CustomFont";
+  }
+  .nav-items a:hover{
+      transition: 0.5s;
+      color: #db854f;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+  }
+  .nav-items a::after {
+      content: '';
+      width: 0;
+      height: 3px;
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-40%);
+      background: #db854f ;
+      transition: width 0.25s;
+    }
+    .nav-items a:hover::after {
+      width: 60%;
+    }
+  ol li{
+      height: 30px;
+      list-style: none;
+      display: inline-flex;
+      padding:15px;
+      padding-top: 28px;
+     
+  }
+  
+  li a{
+      text-decoration: none;
+      color: white;
+      position: relative;
+      bottom: 65px;
+      left: 700px;
+      font-size: 16pt;
+      font-weight: 30;
+  
+  }
+
+  body
+  {
+    background-image: url(Pictures-Used/muscular-brunette-woman-training-with-ropes.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-family: "CustomFont";
+    width: 90vh;
+  }
+  
+    .heading
+  {
+    font-family: "CustomFont";
+    font-size: 28px;
+    color: white;
+    position: relative;
+    left: 810px;
+    top: 130px;
+  }
+
+
+  .heading span
+  {
+    color: #ed782f;
+    font-weight: bold;
+  }
+
+  .subheading
+  {
+    font-family: "CustomFont";
+    font-size: 26px;
+    color: white;
+    position: relative;
+    left: 810px;
+    top: 154px;
+  }
+
+
+  /* Style for table rows */
+tr {
+    color: #0c0c0c;
+    background-color: #4d4c4c; /* Light grey background for rows */
+    border-bottom: 1px solid #ddd; /* Add a bottom border to rows */
+}
+
+/* Style for table headers */
+th {
+    font-family: "CustomFont";
+    background-image: linear-gradient(#0071aa 50%, #0dc6f4); /* Green background for headers */
+    color: white; /* White text color for headers */
+    padding: 10px; /* Padding inside header cells */
+    text-align: left; /* Align text to the left */
+}
+
+td {
+    font: url(Fonts/Roboto_Condensed/static/RobotoCondensed-Regular.ttf);
+    background-image: url(Pictures-Used/pattern-1.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white; /* White text color for data cells */
+    padding: 10px; /* Padding inside data cells */
+    text-align: left; /* Align text to the left */
+}
+
+/* Additional styles for table */
+table.stats {
+    width: 600px; 
+    border-collapse: collapse; /* Collapse borders */
+    margin: auto;
+    position: relative;
+    top: 180px;
+    left: 780px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    
+}
+
+table.stats th, table.stats td {
+    border: 1px solid #0071aa; /* Border for table cells */
+    padding: 8px; /* Padding inside cells */
+    
+}
+
+.chartArea
+{
+    width: 500px;
+    height: 330px;
+    border-radius: 5px;
+    position: relative;
+    left: 180px;
+    top: -150px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.308);
+    backdrop-filter: blur(3px);
+    z-index: 1;
+    
+}

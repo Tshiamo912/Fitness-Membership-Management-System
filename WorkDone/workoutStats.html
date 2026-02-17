@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="workoutStats.css">
+</head>
+<body id="bodyid">
+    <header class="header">
+        <nav class="nav-bar">
+            <div class="title" ><span class="greatness">Personal</span>Fitness Tracker</div>
+            <ol class="nav-items">
+                 <li><a href="index.html">Home</a></li>
+                 <li><a href="logWorkouts.html">Log Workouts</a></li>
+                 <li><a href="fitnessGoals.html">Fitness Goals</a></li>
+                 <li><a href="workoutStats.html">Workout Stats</a></li>
+                 
+                 
+            </ol>
+            
+        </nav>
+    </header>
+    <!---graph/piechart-->
+
+        <div class="heading"><span>Your </span>Workout Stats:</div>
+        <div class="subheading">Track your progress to becoming the better you 💪</div>
+
+        <table class="stats"><!--creating a table to display the summary right after the graph-->
+            
+         <tr>
+            <th>Date</th>
+            <th>Summary</th>
+            <th>Value</th>
+         </tr>
+         
+         <!-- <tr><th></th><th>Total Workouts Logged:</th></tr>
+         <tr><th></th><th>Total Calories Burned:</th></tr>
+         <tr><th></th><th>Average Workout Duration: </th></tr>
+         <tr><th></th><th>Intensity</th></tr> -->
+
+        <tr>
+            <td></td>
+            <td>Total Workouts Logged:</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Total Calories Burned:</td>
+            <td>5000</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Average Workout Duration:</td>
+            <td>45 mins</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Intensity</td>
+            <td>High</td>
+        </tr>
+        </table>
+
+        <div class="chartArea">
+            <canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+        </div>
+
+        <!-- Loads the Chart.js library that makes charts easier-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+        <!-- The script that creates the pie chart-->
+        <script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    const workoutTable = document.querySelector(".stats");
+
+    // Load stored workouts from localStorage
+    const workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+
+    // Render workouts in the table
+    renderWorkouts();
+
+    function renderWorkouts() {
+        // Clear existing rows except the header
+        workoutTable.innerHTML = `
+            <tr>
+                <th>Date</th>
+                <th>Summary</th>
+                <th>Value</th>
+            </tr>
+        `;
+
+        // Add rows for each workout
+        workouts.forEach((workout) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${workout.date}</td>
+                <td>${workout.type}</td>
+                <td>${workout.duration} min, ${workout.calories} kcal</td>
+            `;
+            workoutTable.appendChild(row);
+        });
+
+        // Add summary rows
+        const totalWorkouts = workouts.length;
+        const totalCalories = workouts.reduce((sum, workout) => sum + parseInt(workout.calories), 0);
+        const averageDuration = (workouts.reduce((sum, workout) => sum + parseInt(workout.duration), 0) / totalWorkouts).toFixed(2);
+        const intensity = totalWorkouts > 5 ? "High" : "Low";
+
+        workoutTable.innerHTML += `
+            <tr>
+                <td></td>
+                <td>Total Workouts Logged:</td>
+                <td>${totalWorkouts}</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Total Calories Burned:</td>
+                <td>${totalCalories}</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Average Workout Duration:</td>
+                <td>${averageDuration} mins</td>
+            </tr>
+          `;
+
+          // Calculate total duration for each workout type
+        const workoutTypes = ['Walking', 'Running', 'Cycling', 'Strength Training', 'Swimming'];
+        const durations = workoutTypes.map(type => {
+            return workouts
+                .filter(workout => workout.type === type)
+                .reduce((sum, workout) => sum + parseInt(workout.duration), 0);
+              });
+              // Update the pie chart
+              updatePieChart(durations);
+        }
+      });
+
+      function updatePieChart(durations) {
+        const sliceColors = [
+            "#52B515",
+            "#f4660d",
+            "#0C52B2",
+            "#FF8181",
+            "#0289E3"
+        ];
+
+        new Chart("myChart", {
+            type: "pie",
+            data: {
+                labels: ['Walking', 'Running', 'Cycling', 'Strength Training', 'Swimming'],
+                fontColor: "#fff",
+                datasets: [{
+                    backgroundColor: sliceColors,
+                    data: durations,
+                    fontColor: "#fff"
+                }]
+            },
+            options: {
+                title: {
+                    display: true,
+                    text: "Workout Duration by Type (mins)",
+                    fontSize: 16,
+                    fontColor: "#fff"
+                }
+            }
+        });
+    }
+
+</script>
+
+    
+
+</body>
+</html>

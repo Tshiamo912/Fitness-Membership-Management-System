@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Goals</title>
+    <link rel="stylesheet" href="fitnessGoals.css">
+
+</head>
+<body id="bodyid">
+    <header class="header">
+        <nav class="nav-bar">
+            <div class="title" ><span class="greatness">Personal</span>Fitness Tracker</div>
+            <ol class="nav-items">
+                 <li><a href="index.html">Home</a></li>
+                 <li><a href="logWorkouts.html">Log Workouts</a></li>
+                 <li><a href="fitnessGoals.html">Fitness Goals</a></li>
+                 <li><a href="workoutStats.html">Workout Stats</a></li>
+                 
+                 
+            </ol>
+            
+        </nav>
+    </header>
+    
+    <h2>Set Your Fitness <span>Goals</span></h2>
+    <!-- // The goalForm will be displayed until a goal is set -->
+    <form id="goalForm">
+     <fieldset>
+      <legend>Set Your Goal:</legend>
+
+        <label for="goalType">Goal Type:</label>
+        <select id="goalType" aria-required="true" required>
+            <option value="Select">Select:</option>
+            <option value="Running Distance">Distance to Run</option>
+            <option value="Calories to Burn">Calories to Burn</option>
+            <option value="Kilograms to lose">Weight to Lose</option>
+            <option value="Kilograms of Muscle">Muscle to Gain</option>
+            
+        </select>
+
+        <label for="goalTarget">Target Amount:</label>
+        <input type="number" id="goalTarget" placeholder="(Kg/Km/Kcal)" required>
+
+        <label for="targetDate">Target Date:</label>
+        <input type="date" id="targetDate" required>
+
+        <div class="buttondiv">
+            <button class = "submit-topBtn" type="submit">Set Your Goal!</button> 
+        </div> 
+
+        <div id="goalDisplay" class="goal-container" style="display: none;">
+            <h3>Current Goal:</h3>
+            <p id="goalText"></p>
+            <label for="progressInput"><Span>Update Progress:</Span></label>
+            <input type="number" id="progressInput" placeholder="Enter progress">
+            <button id="updateProgress">Update</button>
+    
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar">0%</div>
+            </div>
+            <p id="milestoneMessage" class="message"></p>
+        </div>
+
+     </fieldset>
+    </form>
+
+    <div id="countdownTimer" style="display: none;">
+        <h3>Time Remaining:</h3>
+        <div id="timerDisplay">
+            <span id="days">00</span> Days
+            <span id="hours">00</span> Hours
+            <span id="minutes">00</span> Minutes
+            <span id="seconds">00</span> Seconds
+        </div>
+    </div>
+       
+    <!-- <section id="goalsListSection" style="display: none;">
+        <h3>Your Goals:</h3>
+        <ul id="goalsList"></ul>
+    </section> -->
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const goalForm = document.getElementById("goalForm");
+            const goalDisplay = document.getElementById("goalDisplay");
+            const goalText = document.getElementById("goalText");
+            const progressBar = document.getElementById("progressBar");
+            const progressInput = document.getElementById("progressInput");
+            const milestoneMessage = document.getElementById("milestoneMessage");
+            const updateProgressBtn = document.getElementById("updateProgress");
+
+            const timerDisplay = document.getElementById("timerDisplay");
+            const daysDisplay = document.getElementById("days");
+            const hoursDisplay = document.getElementById("hours");
+            const minutesDisplay = document.getElementById("minutes");
+            const secondsDisplay = document.getElementById("seconds");
+
+            const goalsListSection = document.getElementById("goalsListSection");
+            const goalsList = document.getElementById("goalsList");
+
+            let goal = JSON.parse(localStorage.getItem("goal")) || null;
+            let progress = localStorage.getItem("progress") || 0;
+            let targetDate = localStorage.getItem("targetDate") || null;
+
+            // If a target date is already set, start the countdown timer
+
+            if (targetDate) {
+                countdownTimer.style.display = "block";
+                startCountdown(new Date(targetDate));
+            }
+
+            if (goal) {
+                goalDisplay.style.display = "block";
+                goalText.textContent = `${goal.type} ${goal.target} ${goal.unit}`;
+                updateProgress();
+            }
+            
+
+            
+            /* /const goalform: This constant represents the form element in the HTML document that is used for users to input their fitness goals.
+             It is used to handle form submissions and process the input data. */
+
+                goalForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const type = document.getElementById("goalType").value;
+                const target = parseFloat(document.getElementById("goalTarget").value);
+                const targetDateInput = document.getElementById("targetDate").value;
+
+                if (!targetDateInput) {
+                    alert("Please select a target date.");
+                    return;
+                }
+
+                // Save goal and target date to localStorage
+                localStorage.setItem("goal", JSON.stringify({ type, target }));
+                localStorage.setItem("targetDate", targetDateInput);
+
+                // Start the countdown
+                countdownTimer.style.display = "block";
+                startCountdown(new Date(targetDateInput));
+
+                let unit;
+
+                switch (type) {
+                    case "Running Distance":
+                        unit = "Km";
+                        break;
+                    case "Calories to Burn":
+                        unit = "Kcal";
+                        break;
+                    case "Kilograms to lose":
+                    case "Kilograms of Muscle":
+                        unit = "Kg";
+                        break;
+                    default:
+                        unit = "";
+                    }
+
+                    goal = { type, target, unit };
+                    progress;
+
+
+                localStorage.setItem("goal", JSON.stringify(goal));
+                localStorage.setItem("progress", progress);
+
+                goalDisplay.style.display = "block";
+                goalText.textContent = `${goal.type} ${goal.target} ${goal.unit}`;
+                updateProgress();
+                displayGoals();
+            });
+
+
+
+            updateProgressBtn.addEventListener("click", () => {
+                const inputProgress = parseFloat(progressInput.value) || 0;
+                progress = Math.min(progress + inputProgress, goal.target);
+                localStorage.setItem("progress", progress);
+
+                updateProgress();
+                progressInput.value = "";
+            });
+
+            function displayGoals() {
+                goalsListSection.style.display = "block";
+                goalsList.innerHTML = "";
+            
+
+                if (goal) {
+                const li = document.createElement("li");
+                li.textContent = `${goal.type}: ${goal.target} ${goal.unit}`;
+                goalsList.appendChild(li);
+                }
+            }
+
+            
+
+            function updateProgress() {
+                if (!goal) return;
+
+                const percentage = ((progress / goal.target) * 100).toFixed(1);
+                progressBar.style.width = `${percentage}%`;
+                progressBar.textContent = `${percentage}%`;
+
+                if (percentage >= 100) {
+                    milestoneMessage.textContent = "🎉 Congratulations! You achieved your goal!";
+                } else if (percentage >= 50) {
+                    milestoneMessage.textContent = "🔥 Great job! You're halfway to your goal!";
+                } else if (percentage > 0) {
+                    milestoneMessage.textContent = "💪 Keep going! You're making progress!";
+                } else {
+                    milestoneMessage.textContent = "";
+                }
+            }
+
+            // Start the countdown
+            function startCountdown(targetDate) {
+                const interval = setInterval(() => {
+                    const now = new Date().getTime();
+                    const distance = targetDate - now;
+
+                    if (distance <= 0) {
+                        clearInterval(interval);
+                        timerDisplay.innerHTML = "Challenge Time! 🎉";
+                        return;
+                    }
+
+                    // Calculate days, hours, minutes, and seconds
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    // Update the display
+                    daysDisplay.textContent = days;
+                    hoursDisplay.textContent = hours;
+                    minutesDisplay.textContent = minutes;
+                    secondsDisplay.textContent = seconds;
+                }, 1000);
+            }
+        });
+    </script>
+
+</body>
+</html>
